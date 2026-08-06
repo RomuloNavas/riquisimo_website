@@ -92,8 +92,8 @@ const features = [
   transform-origin: center top;
   will-change: transform;
   overflow: hidden;
-  background: #001824; /* base navy para el aurora */
-  color: var(--text-on-dark);
+  background: var(--surface-light);
+  color: var(--text-on-light);
 }
 
 .stack__overlay {
@@ -105,24 +105,15 @@ const features = [
   z-index: 3;
 }
 
-/* -------- Fondo aurora (imagen ya difuminada, sin blur CSS) -------- */
+/* -------- Fondo claro con tinte de marca muy sutil (verde) -------- */
 .comandero__bg {
   position: absolute;
   inset: 0;
   z-index: 0;
-  background-image: url('/images/aurora-comandero.jpg');
-  background-size: cover;
-  background-position: center right;
-}
-
-/* Velo para asegurar legibilidad del texto (más oscuro a la izquierda) */
-.comandero__bg::after {
-  content: '';
-  position: absolute;
-  inset: 0;
   background:
-    linear-gradient(90deg, rgba(0, 8, 14, 0.82) 0%, rgba(0, 8, 14, 0.35) 45%, rgba(0, 8, 14, 0) 70%),
-    linear-gradient(0deg, rgba(0, 6, 10, 0.55) 0%, rgba(0, 6, 10, 0) 40%);
+    radial-gradient(45% 50% at 88% 38%, rgba(51, 200, 90, 0.12), transparent 70%),
+    radial-gradient(42% 42% at 58% 92%, rgba(34, 210, 200, 0.08), transparent 72%),
+    var(--surface-light);
 }
 
 /* -------- Layout -------- */
@@ -169,7 +160,7 @@ const features = [
 }
 
 .comandero__hl {
-  background: linear-gradient(100deg, var(--brand) 0%, var(--focus) 100%);
+  background: linear-gradient(100deg, var(--brand-strong) 0%, #12a58f 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -177,14 +168,14 @@ const features = [
 
 .comandero__lead {
   margin-top: var(--space-4);
-  color: #ffffff;
+  color: var(--text-on-light-muted);
   max-width: 46ch;
   font-size: 1.05rem;
   line-height: 1.5;
 }
 
 .comandero__lead strong {
-  color: var(--text-on-dark);
+  color: var(--text-on-light);
   font-weight: 600;
 }
 
@@ -208,7 +199,7 @@ const features = [
   flex: none;
   width: 24px;
   height: 24px;
-  color: #ffffff; /* disco blanco; el check queda calado */
+  color: var(--brand); /* disco verde; el check calado se ve blanco sobre el fondo claro */
 }
 
 
@@ -224,9 +215,8 @@ const features = [
   inset: -18% -6%;
   background: radial-gradient(
     circle at 50% 45%,
-    color-mix(in srgb, var(--brand) 60%, transparent),
-    color-mix(in srgb, var(--brand) 22%, transparent) 45%,
-    transparent 68%
+    color-mix(in srgb, var(--brand) 28%, transparent),
+    transparent 66%
   );
   filter: blur(58px);
   z-index: 0;
@@ -241,8 +231,8 @@ const features = [
   display: block;
   /* esquinas tipo iPhone (radios en %/% para que queden circulares al escalar) */
   border-radius: 13% / 6%;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 34px 70px rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 30px 60px rgba(15, 30, 25, 0.28);
   animation: comandero-float 6s ease-in-out infinite;
 }
 

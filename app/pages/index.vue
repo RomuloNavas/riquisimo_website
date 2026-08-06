@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import ComanderoSection from '../components/sections/ComanderoSection.vue'
+import KdsSection from '../components/sections/KdsSection.vue'
 import StackSection from '../components/sections/StackSection.vue'
 import SectionDots from '../components/ui/SectionDots.vue'
 import { useStackedCards } from '../composables/useStackedCards'
@@ -16,6 +17,7 @@ const sections = placeholderSections
 const dotSections = [
   { id: 'hero', label: 'Inicio' },
   { id: 'comandero', label: 'Comandero' },
+  { id: 'kds', label: 'Cocina' },
   ...sections.map(s => ({ id: s.id, label: s.title })),
 ]
 
@@ -49,8 +51,9 @@ useStackedCards(stackRoot)
 
     <!-- STACKED SECTIONS -->
     <main ref="stackRoot" class="stack-root">
-      <!-- Sección real: Comandero Digital -->
+      <!-- Secciones reales -->
       <ComanderoSection />
+      <KdsSection />
 
       <!-- Secciones placeholder (contenido real más adelante) -->
       <StackSection
@@ -77,8 +80,25 @@ useStackedCards(stackRoot)
   align-items: center;
   justify-content: center;
   text-align: center;
-  background: radial-gradient(circle at 50% 28%, rgba(51, 200, 90, 0.18), var(--surface-dark) 62%);
   position: relative;
+  overflow: hidden;
+  background: #06131a; /* fallback */
+}
+
+/* Fondo aurora con filtro más claro (solo el fondo, no el contenido) */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: url('/images/aurora-comandero.jpg') center / cover;
+  filter: brightness(1.25) saturate(1.05);
+}
+
+.hero__content,
+.hero__hint {
+  position: relative;
+  z-index: 1;
 }
 
 .hero__eyebrow {
@@ -96,11 +116,12 @@ useStackedCards(stackRoot)
   font-weight: 400;
   line-height: 0.92;
   letter-spacing: 0.01em;
+  color: #ffffff;
 }
 
 .hero__sub {
   margin-top: var(--space-4);
-  color: var(--text-on-dark-muted);
+  color: rgba(255, 255, 255, 0.85);
   max-width: 40ch;
   font-size: 1.02rem;
 }
