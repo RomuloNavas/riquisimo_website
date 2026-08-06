@@ -1,5 +1,7 @@
 <script setup lang="ts">
+import ComanderoSection from '../components/sections/ComanderoSection.vue'
 import StackSection from '../components/sections/StackSection.vue'
+import SectionDots from '../components/ui/SectionDots.vue'
 import { useStackedCards } from '../composables/useStackedCards'
 import { placeholderSections } from '../utils/placeholderSections'
 
@@ -10,6 +12,13 @@ definePageMeta({
 
 const sections = placeholderSections
 
+// Lista para el indicador de secciones (dots a la derecha).
+const dotSections = [
+  { id: 'hero', label: 'Inicio' },
+  { id: 'comandero', label: 'Comandero' },
+  ...sections.map(s => ({ id: s.id, label: s.title })),
+]
+
 // Root wrapping the stacked sections; the composable scans it for the effect.
 const stackRoot = ref<HTMLElement | null>(null)
 useStackedCards(stackRoot)
@@ -17,8 +26,11 @@ useStackedCards(stackRoot)
 
 <template>
   <div class="page">
+    <!-- Indicador de secciones (derecha) -->
+    <SectionDots :sections="dotSections" />
+
     <!-- HERO (contenido real más adelante) -->
-    <header class="hero">
+    <header id="hero" class="hero">
       <div class="hero__content container">
         <p class="hero__eyebrow">
           Riquisimo POS
@@ -31,12 +43,16 @@ useStackedCards(stackRoot)
         </p>
       </div>
       <div class="hero__hint" aria-hidden="true">
-        ↓
+        <img src="/icons/arrow.svg" alt="" class="hero__hint-icon">
       </div>
     </header>
 
     <!-- STACKED SECTIONS -->
     <main ref="stackRoot" class="stack-root">
+      <!-- Sección real: Comandero Digital -->
+      <ComanderoSection />
+
+      <!-- Secciones placeholder (contenido real más adelante) -->
       <StackSection
         v-for="section in sections"
         :key="section.id"
@@ -61,36 +77,46 @@ useStackedCards(stackRoot)
   align-items: center;
   justify-content: center;
   text-align: center;
-  background: radial-gradient(circle at 50% 30%, rgba(232, 168, 56, 0.15), var(--surface-dark) 60%);
+  background: radial-gradient(circle at 50% 28%, rgba(51, 200, 90, 0.18), var(--surface-dark) 62%);
   position: relative;
 }
 
 .hero__eyebrow {
   text-transform: uppercase;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.24em;
+  font-weight: 700;
   color: var(--brand);
   font-size: var(--fs-eyebrow);
   margin-bottom: var(--space-3);
 }
 
 .hero__title {
-  font-size: clamp(2.5rem, 7vw, 5rem);
-  font-weight: 800;
-  line-height: 1.05;
+  font-family: var(--font-display);
+  font-size: clamp(3.4rem, 10vw, 8rem);
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: 0.01em;
 }
 
 .hero__sub {
   margin-top: var(--space-4);
   color: var(--text-on-dark-muted);
-  max-width: 34ch;
+  max-width: 40ch;
+  font-size: 1.02rem;
 }
 
 .hero__hint {
   position: absolute;
   bottom: var(--space-6);
-  font-size: 1.5rem;
-  color: var(--text-on-dark-muted);
   animation: bob 1.6s ease-in-out infinite;
+}
+
+.hero__hint-icon {
+  width: 46px;
+  height: 46px;
+  display: block;
+  transform: rotate(-90deg); /* la flecha apunta hacia abajo */
+  opacity: 0.85;
 }
 
 @keyframes bob {

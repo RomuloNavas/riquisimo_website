@@ -1,0 +1,16 @@
+Evolventa font family
+=====================
+
+Evolventa is a Cyrillic-extended, open-source geometric sans-serif based on
+URW Gothic L.
+
+Copyright: (URW)++ Design & Development; Evolventa by Yavorsky / contributors.
+Source:    https://github.com/evolventa/evolventa  ·  https://evolventa.github.io/
+
+Licensed under EITHER (or both) of:
+  1) GNU General Public License, version 2 (GPLv2), with font embedding
+     exception inherited from URW Gothic L.
+  2) The LaTeX Project Public License (LPPL), version 1.3c or later.
+
+This font is free to use, including for commercial projects and web embedding.
+Keep this notice with the font files when redistributing.

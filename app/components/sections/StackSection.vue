@@ -9,6 +9,7 @@ defineProps<{
 
 <template>
   <section
+    :id="section.id"
     class="stack"
     :class="`stack--${section.theme}`"
     data-stack-section
@@ -81,9 +82,11 @@ defineProps<{
 }
 
 .stack__title {
+  font-family: var(--font-display);
   font-size: var(--fs-h2);
-  font-weight: 700;
-  line-height: 1.1;
+  font-weight: 400;
+  line-height: 0.96;
+  letter-spacing: 0.01em;
 }
 
 .stack__grid {
