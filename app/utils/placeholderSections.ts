@@ -1,4 +1,4 @@
-import type { StackSectionData } from '~/types/section'
+import type { StackSectionData } from '../types/section'
 
 // Placeholder content — swap for real Riquisimo POS copy later.
 // The structure (themes alternate dark → light → cream) drives the visual stack.

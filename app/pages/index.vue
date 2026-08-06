@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import StackSection from '~/components/sections/StackSection.vue'
-import { useStackedCards } from '~/composables/useStackedCards'
-import { placeholderSections } from '~/utils/placeholderSections'
+import StackSection from '../components/sections/StackSection.vue'
+import { useStackedCards } from '../composables/useStackedCards'
+import { placeholderSections } from '../utils/placeholderSections'
 
 // Landing full-bleed: sin el layout con padding/footer del starter.
 definePageMeta({
@@ -19,12 +19,20 @@ useStackedCards(stackRoot)
   <div class="page">
     <!-- HERO (contenido real más adelante) -->
     <header class="hero">
-      <div class="container hero__content">
-        <p class="hero__eyebrow">Riquisimo POS</p>
-        <h1 class="hero__title">El punto de venta<br />para tu negocio</h1>
-        <p class="hero__sub">Placeholder — desliza para ver el efecto de cards apiladas.</p>
+      <div class="hero__content container">
+        <p class="hero__eyebrow">
+          Riquisimo POS
+        </p>
+        <h1 class="hero__title">
+          El punto de venta<br>para tu negocio
+        </h1>
+        <p class="hero__sub">
+          Placeholder — desliza para ver el efecto de cards apiladas.
+        </p>
       </div>
-      <div class="hero__hint" aria-hidden="true">↓</div>
+      <div class="hero__hint" aria-hidden="true">
+        ↓
+      </div>
     </header>
 
     <!-- STACKED SECTIONS -->
@@ -53,11 +61,7 @@ useStackedCards(stackRoot)
   align-items: center;
   justify-content: center;
   text-align: center;
-  background: radial-gradient(
-    circle at 50% 30%,
-    rgba(232, 168, 56, 0.15),
-    var(--surface-dark) 60%
-  );
+  background: radial-gradient(circle at 50% 30%, rgba(232, 168, 56, 0.15), var(--surface-dark) 60%);
   position: relative;
 }
 

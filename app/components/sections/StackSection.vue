@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { StackSectionData } from '~/types/section'
-import FeatureCard from '~/components/ui/FeatureCard.vue'
+import type { StackSectionData } from '../../types/section'
+import FeatureCard from '../ui/FeatureCard.vue'
 
 defineProps<{
   section: StackSectionData
@@ -16,7 +16,7 @@ defineProps<{
   >
     <!-- Inner wrapper is what GSAP scales/moves while the outer element stays sticky -->
     <div class="stack__inner" data-stack-inner>
-      <div class="container stack__content">
+      <div class="stack__content container">
         <header class="stack__head">
           <p v-if="section.eyebrow" class="stack__eyebrow">
             {{ section.eyebrow }}

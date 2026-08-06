@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { FeatureCardData } from '~/types/section'
+import type { FeatureCardData } from '../../types/section'
 
 defineProps<{
   card: FeatureCardData
