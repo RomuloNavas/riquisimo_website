@@ -1,2 +1,2 @@
-export const appName = 'Vitesse for Nuxt 4'
-export const appDescription = 'Vitesse for Nuxt 4'
+export const appName = 'Riquisimo POS'
+export const appDescription = 'Riquisimo POS — el punto de venta para tu negocio.'
