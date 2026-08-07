@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import ComanderoSection from '../components/sections/ComanderoSection.vue'
+import ConfigSection from '../components/sections/ConfigSection.vue'
 import EstadisticasSection from '../components/sections/EstadisticasSection.vue'
 import FacturaSection from '../components/sections/FacturaSection.vue'
 import FaqSection from '../components/sections/FaqSection.vue'
@@ -21,6 +22,7 @@ const dotSections = [
   { id: 'comandero', label: 'Comandero' },
   { id: 'kds', label: 'Cocina' },
   { id: 'factura', label: 'Facturas' },
+  { id: 'config', label: 'Configuración' },
   { id: 'estadisticas', label: 'Estadísticas' },
   { id: 'faq', label: 'FAQ' },
   { id: 'contacto', label: 'Contacto' },
@@ -60,6 +62,7 @@ useStackedCards(stackRoot)
       <ComanderoSection />
       <KdsSection />
       <FacturaSection />
+      <ConfigSection />
       <EstadisticasSection />
       <FaqSection />
     </main>

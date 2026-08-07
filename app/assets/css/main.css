@@ -53,6 +53,7 @@
   --secondary: #fe6603; /* secondary (naranja) */
   --focus: #22d2e5; /* focus (cian) */
   --gold: #ffbe00; /* bestClient */
+  --error: #ff626a; /* error (rojo) */
 
   /* Card surfaces */
   --card-on-dark: #1a1a1a; /* cardBackground */
