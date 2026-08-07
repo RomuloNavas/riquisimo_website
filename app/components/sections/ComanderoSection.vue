@@ -92,8 +92,8 @@ const features = [
   transform-origin: center top;
   will-change: transform;
   overflow: hidden;
-  background: var(--surface-light);
-  color: var(--text-on-light);
+  background: var(--surface-dark);
+  color: var(--text-on-dark);
 }
 
 .stack__overlay {
@@ -111,9 +111,8 @@ const features = [
   inset: 0;
   z-index: 0;
   background:
-    radial-gradient(45% 50% at 88% 38%, rgba(51, 200, 90, 0.12), transparent 70%),
-    radial-gradient(42% 42% at 58% 92%, rgba(34, 210, 200, 0.08), transparent 72%),
-    var(--surface-light);
+    radial-gradient(48% 55% at 86% 42%, rgba(51, 200, 90, 0.12), transparent 70%),
+    var(--surface-dark);
 }
 
 /* -------- Layout -------- */
@@ -160,7 +159,7 @@ const features = [
 }
 
 .comandero__hl {
-  background: linear-gradient(100deg, var(--brand-strong) 0%, #12a58f 100%);
+  background: linear-gradient(100deg, var(--brand) 0%, var(--focus) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -168,14 +167,14 @@ const features = [
 
 .comandero__lead {
   margin-top: var(--space-4);
-  color: var(--text-on-light-muted);
+  color: #ffffff;
   max-width: 46ch;
   font-size: 1.05rem;
   line-height: 1.5;
 }
 
 .comandero__lead strong {
-  color: var(--text-on-light);
+  color: var(--text-on-dark);
   font-weight: 600;
 }
 
@@ -199,7 +198,7 @@ const features = [
   flex: none;
   width: 24px;
   height: 24px;
-  color: var(--brand); /* disco verde; el check calado se ve blanco sobre el fondo claro */
+  color: #ffffff; /* disco blanco; el check queda calado sobre el fondo negro */
 }
 
 
@@ -215,7 +214,7 @@ const features = [
   inset: -18% -6%;
   background: radial-gradient(
     circle at 50% 45%,
-    color-mix(in srgb, var(--brand) 28%, transparent),
+    color-mix(in srgb, var(--brand) 48%, transparent),
     transparent 66%
   );
   filter: blur(58px);
@@ -231,8 +230,8 @@ const features = [
   display: block;
   /* esquinas tipo iPhone (radios en %/% para que queden circulares al escalar) */
   border-radius: 13% / 6%;
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  box-shadow: 0 30px 60px rgba(15, 30, 25, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 34px 70px rgba(0, 0, 0, 0.55);
   animation: comandero-float 6s ease-in-out infinite;
 }
 
