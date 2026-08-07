@@ -21,18 +21,19 @@ const features = [
       <!-- Fondo aurora verde/teal con blur (solo esta sección) -->
       <div class="comandero__bg" aria-hidden="true" />
 
-      <div class="container comandero__grid">
+      <div class="comandero__grid container">
         <!-- Texto -->
         <div class="comandero__copy">
-          <p class="comandero__eyebrow">Comandero Digital</p>
+          <p class="comandero__eyebrow">
+            Comandero Digital
+          </p>
           <h2 id="comandero-title" class="comandero__title">
-            Tu equipo toma comanda
-            <span class="comandero__hl">desde su móvil.</span>
+            Tu celular,
+            <span class="comandero__hl">el comandero perfecto.</span>
           </h2>
           <p class="comandero__lead">
-            Cualquier móvil se convierte en comandero. Toma nota en la mesa,
-            envía a cocina en tiempo real, cobra desde la app.
-            <strong>Sin licencias por dispositivo.</strong>
+            Tu equipo toma nota en la mesa, envía el pedido a cocina en tiempo real y cobra directamente desde la app.
+            <strong>Sin pagos ni licencias por dispositivo.</strong>
           </p>
 
           <ul class="comandero__features">
@@ -110,9 +111,7 @@ const features = [
   position: absolute;
   inset: 0;
   z-index: 0;
-  background:
-    radial-gradient(48% 55% at 86% 42%, rgba(51, 200, 90, 0.12), transparent 70%),
-    var(--surface-light);
+  background: radial-gradient(48% 55% at 86% 42%, rgba(51, 200, 90, 0.12), transparent 70%), var(--surface-light);
 }
 
 /* -------- Layout -------- */
@@ -201,7 +200,6 @@ const features = [
   color: var(--brand); /* disco de color; el check calado se ve blanco sobre el fondo claro */
 }
 
-
 /* -------- Device / phone mockup -------- */
 .comandero__device-wrap {
   position: relative;
@@ -212,11 +210,7 @@ const features = [
 .comandero__glow {
   position: absolute;
   inset: -18% -6%;
-  background: radial-gradient(
-    circle at 50% 45%,
-    color-mix(in srgb, var(--brand) 28%, transparent),
-    transparent 66%
-  );
+  background: radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--brand) 28%, transparent), transparent 66%);
   filter: blur(58px);
   z-index: 0;
 }

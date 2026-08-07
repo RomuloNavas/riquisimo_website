@@ -20,12 +20,14 @@ const features = [
     <div class="stack__inner" data-stack-inner>
       <div class="config__bg" aria-hidden="true" />
 
-      <div class="container config__grid">
+      <div class="config__grid container">
         <!-- Texto -->
         <div class="config__copy">
-          <p class="config__eyebrow">Configuraciones</p>
+          <p class="config__eyebrow">
+            Configuraciones
+          </p>
           <h2 id="config-title" class="config__title">
-            El poder de tu restaurante
+            Tu restaurante,
             <span class="config__hl">en la palma de tu mano.</span>
           </h2>
           <p class="config__lead">
@@ -105,9 +107,7 @@ const features = [
   position: absolute;
   inset: 0;
   z-index: 0;
-  background:
-    radial-gradient(48% 55% at 86% 42%, rgba(255, 98, 106, 0.12), transparent 70%),
-    var(--surface-light);
+  background: radial-gradient(48% 55% at 86% 42%, rgba(255, 98, 106, 0.12), transparent 70%), var(--surface-light);
 }
 
 /* -------- Layout -------- */
@@ -201,11 +201,7 @@ const features = [
 .config__glow {
   position: absolute;
   inset: -18% -6%;
-  background: radial-gradient(
-    circle at 50% 45%,
-    color-mix(in srgb, var(--error) 28%, transparent),
-    transparent 66%
-  );
+  background: radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--error) 28%, transparent), transparent 66%);
   filter: blur(58px);
   z-index: 0;
 }

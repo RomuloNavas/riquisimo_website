@@ -22,18 +22,19 @@ const features = [
       <!-- Fondo aurora morado/magenta (imagen ya difuminada) -->
       <div class="kds__bg" aria-hidden="true" />
 
-      <div class="container kds__grid">
+      <div class="kds__grid container">
         <!-- Texto -->
         <div class="kds__copy">
-          <p class="kds__eyebrow">Pantalla de Cocina</p>
+          <p class="kds__eyebrow">
+            Pantalla de Cocina
+          </p>
           <h2 id="kds-title" class="kds__title">
-            Toda la cocina,
-            <span class="kds__hl">en una sola pantalla.</span>
+            <span class="kds__hl">Adiós al caos</span>
+            en la cocina.
           </h2>
           <p class="kds__lead">
-            Tu equipo ve qué prepara, cambia el estado y la sala recibe el aviso
-            de "listo" sin cruzar palabra. Mira los tiempos de los pedidos y usa
-            nuestros filtros para tener una cocina más organizada.
+            Organiza la preparación en pantallas dinámicas. Cambia el estado de cada plato, monitorea demoras y conecta a tu equipo de cocina con los meseros sin fricción.
+            <strong>Platos listos a tiempo, siempre.</strong>
           </p>
 
           <ul class="kds__features">
@@ -107,9 +108,7 @@ const features = [
   position: absolute;
   inset: 0;
   z-index: 0;
-  background:
-    radial-gradient(48% 55% at 86% 42%, rgba(254, 102, 3, 0.12), transparent 70%),
-    var(--surface-light);
+  background: radial-gradient(48% 55% at 86% 42%, rgba(254, 102, 3, 0.12), transparent 70%), var(--surface-light);
 }
 
 /* -------- Layout -------- */
