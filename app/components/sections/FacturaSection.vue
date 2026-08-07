@@ -87,8 +87,8 @@ const features = [
   transform-origin: center top;
   will-change: transform;
   overflow: hidden;
-  background: var(--surface-dark);
-  color: var(--text-on-dark);
+  background: var(--surface-light);
+  color: var(--text-on-light);
 }
 
 .stack__overlay {
@@ -107,7 +107,7 @@ const features = [
   z-index: 0;
   background:
     radial-gradient(48% 55% at 86% 42%, rgba(34, 210, 229, 0.12), transparent 70%),
-    var(--surface-dark);
+    var(--surface-light);
 }
 
 /* -------- Layout -------- */
@@ -154,7 +154,7 @@ const features = [
 }
 
 .factura__hl {
-  background: linear-gradient(100deg, var(--focus) 0%, #8ff0fb 100%);
+  background: linear-gradient(100deg, #0a94a8 0%, #17b6cc 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -162,7 +162,7 @@ const features = [
 
 .factura__lead {
   margin-top: var(--space-4);
-  color: #ffffff;
+  color: var(--text-on-light-muted);
   max-width: 48ch;
   font-size: 1.05rem;
   line-height: 1.5;
@@ -188,7 +188,7 @@ const features = [
   flex: none;
   width: 24px;
   height: 24px;
-  color: #ffffff; /* disco blanco; el check queda calado sobre el fondo negro */
+  color: var(--focus); /* disco de color; el check calado se ve blanco sobre el fondo claro */
 }
 
 /* -------- Device / screenshot -------- */
@@ -203,7 +203,7 @@ const features = [
   inset: -18% -6%;
   background: radial-gradient(
     circle at 50% 45%,
-    color-mix(in srgb, var(--focus) 45%, transparent),
+    color-mix(in srgb, var(--focus) 28%, transparent),
     transparent 66%
   );
   filter: blur(58px);
@@ -218,8 +218,8 @@ const features = [
   object-fit: cover;
   display: block;
   border-radius: 13% / 6%;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 34px 70px rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 30px 60px rgba(20, 25, 25, 0.28);
   animation: factura-float 6s ease-in-out infinite;
 }
 
