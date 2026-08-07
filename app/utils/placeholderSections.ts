@@ -16,20 +16,6 @@ export const placeholderSections: StackSectionData[] = [
     ],
   },
   {
-    id: 'numbers',
-    theme: 'light',
-    eyebrow: 'Cifras clave',
-    title: 'Diseñado para crecer contigo',
-    cards: [
-      { id: 'n1', title: '55', description: 'Placeholder — métrica.' },
-      { id: 'n2', title: '10', description: 'Placeholder — métrica.' },
-      { id: 'n3', title: '40', description: 'Placeholder — métrica.' },
-      { id: 'n4', title: '300+', description: 'Placeholder — métrica.' },
-      { id: 'n5', title: '>20', description: 'Placeholder — métrica.' },
-      { id: 'n6', title: '~1B', description: 'Placeholder — métrica.' },
-    ],
-  },
-  {
     id: 'team',
     theme: 'cream',
     eyebrow: 'Casos de uso',

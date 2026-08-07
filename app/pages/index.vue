@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import ComanderoSection from '../components/sections/ComanderoSection.vue'
+import EstadisticasSection from '../components/sections/EstadisticasSection.vue'
+import FacturaSection from '../components/sections/FacturaSection.vue'
 import KdsSection from '../components/sections/KdsSection.vue'
 import StackSection from '../components/sections/StackSection.vue'
 import SectionDots from '../components/ui/SectionDots.vue'
@@ -18,6 +20,8 @@ const dotSections = [
   { id: 'hero', label: 'Inicio' },
   { id: 'comandero', label: 'Comandero' },
   { id: 'kds', label: 'Cocina' },
+  { id: 'factura', label: 'Facturas' },
+  { id: 'estadisticas', label: 'Estadísticas' },
   ...sections.map(s => ({ id: s.id, label: s.title })),
 ]
 
@@ -54,6 +58,8 @@ useStackedCards(stackRoot)
       <!-- Secciones reales -->
       <ComanderoSection />
       <KdsSection />
+      <FacturaSection />
+      <EstadisticasSection />
 
       <!-- Secciones placeholder (contenido real más adelante) -->
       <StackSection
