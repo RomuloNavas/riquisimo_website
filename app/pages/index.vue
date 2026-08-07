@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import HeroOrderDemo from '../components/hero/HeroOrderDemo.vue'
+import HeroGallery from '../components/hero/HeroGallery.vue'
 import ComanderoSection from '../components/sections/ComanderoSection.vue'
 import ConfigSection from '../components/sections/ConfigSection.vue'
 import EstadisticasSection from '../components/sections/EstadisticasSection.vue'
@@ -41,7 +41,7 @@ useStackedCards(stackRoot)
     <!-- Indicador de secciones (derecha) -->
     <SectionDots :sections="dotSections" />
 
-    <!-- HERO interactivo -->
+    <!-- HERO -->
     <header id="hero" class="hero">
       <div class="hero__content container">
         <p class="hero__eyebrow">
@@ -51,12 +51,13 @@ useStackedCards(stackRoot)
           El punto de venta<br>para tu negocio
         </h1>
         <p class="hero__sub">
-          Toma un pedido y míralo caer en la cocina, en vivo. Así de rápido
-          trabaja tu equipo con Riquisimo.
+          Comandas, cocina, facturación al SRI y estadísticas. Todo tu
+          restaurante en una sola app, para decidir con datos y no con
+          corazonadas.
         </p>
-
-        <HeroOrderDemo />
       </div>
+
+      <HeroGallery />
 
       <div class="hero__hint" aria-hidden="true">
         <img src="/icons/arrow.svg" alt="" class="hero__hint-icon">
@@ -109,22 +110,28 @@ useStackedCards(stackRoot)
   text-align: center;
   position: relative;
   overflow: hidden;
-  padding-block: clamp(4rem, 10vh, 7rem);
-  background: #06131a; /* fallback */
+  padding-block: clamp(3rem, 8vh, 6rem);
+  background: #04070c; /* fallback */
 }
 
-/* Fondo aurora (el que estaba antes) */
+/* Fondo con imagen aurora + zoom lento sutil */
 .hero::before {
   content: '';
   position: absolute;
   inset: 0;
   z-index: 0;
-  background: url('/images/aurora-comandero.jpg') center / cover;
-  filter: brightness(1.25) saturate(1.05);
+  background: url('/images/aurora-hero.jpg') center / cover;
+  animation: hero-zoom 26s ease-in-out infinite alternate;
+}
+
+@keyframes hero-zoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.12); }
 }
 
 .hero__content,
-.hero__hint {
+.hero__hint,
+.hero :deep(.gallery) {
   position: relative;
   z-index: 1;
 }
@@ -271,7 +278,8 @@ useStackedCards(stackRoot)
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero__hint {
+  .hero__hint,
+  .hero::before {
     animation: none;
   }
 }

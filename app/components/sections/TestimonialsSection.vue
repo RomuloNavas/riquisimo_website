@@ -119,8 +119,8 @@ function initials(name: string): string {
   transform-origin: center top;
   will-change: transform;
   overflow: hidden;
-  background: var(--surface-dark);
-  color: var(--text-on-dark);
+  background: linear-gradient(180deg, #ffffff 0%, #ffffff 30%, #f8f1e7 100%);
+  color: var(--text-on-light);
 }
 
 .stack__overlay {
@@ -137,9 +137,8 @@ function initials(name: string): string {
   inset: 0;
   z-index: 0;
   background:
-    radial-gradient(45% 40% at 12% 8%, rgba(51, 200, 90, 0.1), transparent 70%),
-    radial-gradient(45% 40% at 88% 96%, rgba(34, 210, 229, 0.1), transparent 70%),
-    var(--surface-dark);
+    radial-gradient(45% 40% at 12% 8%, rgba(51, 200, 90, 0.07), transparent 70%),
+    radial-gradient(45% 40% at 88% 92%, rgba(34, 210, 229, 0.06), transparent 70%);
 }
 
 .testi__content {
@@ -177,7 +176,7 @@ function initials(name: string): string {
 }
 
 .testi__hl {
-  background: linear-gradient(100deg, var(--brand) 0%, var(--focus) 100%);
+  background: linear-gradient(100deg, var(--brand-strong) 0%, #12a58f 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -227,10 +226,11 @@ function initials(name: string): string {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
-  background: var(--card-on-dark);
-  border: 1px solid var(--card-border-dark);
+  background: #ffffff;
+  border: 1px solid var(--card-border-light);
   border-radius: var(--radius-card);
   padding: var(--space-4);
+  box-shadow: 0 12px 30px rgba(20, 25, 25, 0.07);
 }
 
 .card__stars {
@@ -241,7 +241,7 @@ function initials(name: string): string {
 
 .card__text {
   margin: 0;
-  color: rgba(255, 255, 255, 0.88);
+  color: #2a2a30;
   line-height: 1.5;
   font-size: 0.98rem;
 }
@@ -277,7 +277,7 @@ function initials(name: string): string {
 
 .card__business {
   font-size: 0.85rem;
-  color: var(--text-on-dark-muted);
+  color: var(--text-on-light-muted);
 }
 
 @media (max-width: 560px) {
