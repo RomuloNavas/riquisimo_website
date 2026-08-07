@@ -237,10 +237,25 @@ useStackedCards(stackRoot)
   }
 }
 
-/* Establishes the stacking context for the sticky sections. */
+/* Establishes the stacking context for the sticky sections.
+   `isolation: isolate` contiene los z-index internos para que no compitan con
+   el footer (que debe seguir apareciendo por encima al final). */
 .stack-root {
   position: relative;
+  isolation: isolate;
 }
+
+/* Orden de apilamiento explícito: cada sección posterior queda por encima de la
+   anterior. Sin esto, las tarjetas del marquee de Testimonios (promovidas a su
+   propia capa GPU por `will-change`/animación) podían pintarse por encima de la
+   sección de FAQ durante el scroll. */
+.stack-root > :deep(section:nth-child(1)) { z-index: 1; }
+.stack-root > :deep(section:nth-child(2)) { z-index: 2; }
+.stack-root > :deep(section:nth-child(3)) { z-index: 3; }
+.stack-root > :deep(section:nth-child(4)) { z-index: 4; }
+.stack-root > :deep(section:nth-child(5)) { z-index: 5; }
+.stack-root > :deep(section:nth-child(6)) { z-index: 6; }
+.stack-root > :deep(section:nth-child(7)) { z-index: 7; }
 
 .footer {
   background: var(--surface-dark);
@@ -374,8 +389,23 @@ a.footer__row:hover {
 @media (max-width: 640px) {
   .footer__info {
     flex-direction: column;
-    align-items: flex-start;
-    text-align: left;
+    align-items: center;
+    text-align: center;
+    gap: var(--space-5);
+  }
+
+  .footer__brand {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.6rem;
+  }
+
+  .footer__contact {
+    align-items: center;
+  }
+
+  .footer__row {
+    justify-content: center;
   }
 }
 
@@ -384,6 +414,11 @@ a.footer__row:hover {
     grid-template-columns: 1fr;
     text-align: center;
     justify-items: center;
+    gap: var(--space-5);
+  }
+
+  .cta__title {
+    margin-inline: auto;
   }
 
   .cta__sub {
@@ -392,6 +427,17 @@ a.footer__row:hover {
 
   .cta__btn {
     justify-self: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .cta {
+    padding: var(--space-6) var(--space-5);
+  }
+
+  .cta__btn {
+    width: 100%;
+    text-align: center;
   }
 }
 
