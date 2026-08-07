@@ -1,10 +1,12 @@
 <script setup lang="ts">
+import HeroOrderDemo from '../components/hero/HeroOrderDemo.vue'
 import ComanderoSection from '../components/sections/ComanderoSection.vue'
 import ConfigSection from '../components/sections/ConfigSection.vue'
 import EstadisticasSection from '../components/sections/EstadisticasSection.vue'
 import FacturaSection from '../components/sections/FacturaSection.vue'
 import FaqSection from '../components/sections/FaqSection.vue'
 import KdsSection from '../components/sections/KdsSection.vue'
+import TestimonialsSection from '../components/sections/TestimonialsSection.vue'
 import SectionDots from '../components/ui/SectionDots.vue'
 import { useStackedCards } from '../composables/useStackedCards'
 
@@ -24,6 +26,7 @@ const dotSections = [
   { id: 'factura', label: 'Facturas' },
   { id: 'config', label: 'Configuración' },
   { id: 'estadisticas', label: 'Estadísticas' },
+  { id: 'testimonios', label: 'Testimonios' },
   { id: 'faq', label: 'FAQ' },
   { id: 'contacto', label: 'Contacto' },
 ]
@@ -38,7 +41,7 @@ useStackedCards(stackRoot)
     <!-- Indicador de secciones (derecha) -->
     <SectionDots :sections="dotSections" />
 
-    <!-- HERO (contenido real más adelante) -->
+    <!-- HERO interactivo -->
     <header id="hero" class="hero">
       <div class="hero__content container">
         <p class="hero__eyebrow">
@@ -48,9 +51,13 @@ useStackedCards(stackRoot)
           El punto de venta<br>para tu negocio
         </h1>
         <p class="hero__sub">
-          Placeholder — desliza para ver el efecto de cards apiladas.
+          Toma un pedido y míralo caer en la cocina, en vivo. Así de rápido
+          trabaja tu equipo con Riquisimo.
         </p>
+
+        <HeroOrderDemo />
       </div>
+
       <div class="hero__hint" aria-hidden="true">
         <img src="/icons/arrow.svg" alt="" class="hero__hint-icon">
       </div>
@@ -64,6 +71,7 @@ useStackedCards(stackRoot)
       <FacturaSection />
       <ConfigSection />
       <EstadisticasSection />
+      <TestimonialsSection />
       <FaqSection />
     </main>
 
@@ -101,10 +109,11 @@ useStackedCards(stackRoot)
   text-align: center;
   position: relative;
   overflow: hidden;
+  padding-block: clamp(4rem, 10vh, 7rem);
   background: #06131a; /* fallback */
 }
 
-/* Fondo aurora con filtro más claro (solo el fondo, no el contenido) */
+/* Fondo aurora (el que estaba antes) */
 .hero::before {
   content: '';
   position: absolute;
@@ -120,6 +129,12 @@ useStackedCards(stackRoot)
   z-index: 1;
 }
 
+.hero__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
 .hero__eyebrow {
   text-transform: uppercase;
   letter-spacing: 0.24em;
@@ -131,7 +146,7 @@ useStackedCards(stackRoot)
 
 .hero__title {
   font-family: var(--font-display);
-  font-size: clamp(3.4rem, 10vw, 8rem);
+  font-size: clamp(2.6rem, 7.5vw, 5.5rem);
   font-weight: 400;
   line-height: 0.92;
   letter-spacing: 0.01em;
@@ -141,7 +156,7 @@ useStackedCards(stackRoot)
 .hero__sub {
   margin-top: var(--space-4);
   color: rgba(255, 255, 255, 0.85);
-  max-width: 40ch;
+  max-width: 46ch;
   font-size: 1.02rem;
 }
 
