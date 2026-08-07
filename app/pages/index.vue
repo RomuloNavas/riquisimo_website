@@ -44,9 +44,16 @@ useStackedCards(stackRoot)
     <!-- HERO -->
     <header id="hero" class="hero">
       <div class="hero__content container">
-        <p class="hero__eyebrow">
-          Riquisimo POS
-        </p>
+        <div class="hero__brand">
+          <img
+            class="hero__icon"
+            src="/icons/app-icon.svg"
+            alt=""
+            width="72"
+            height="72"
+          >
+          <span class="hero__brandname">Riquisimo POS</span>
+        </div>
         <h1 class="hero__title">
           El punto de venta<br>para tu negocio
         </h1>
@@ -92,8 +99,35 @@ useStackedCards(stackRoot)
           <a class="cta__btn" :href="contactHref">Hablar con un asesor</a>
         </div>
 
+        <div class="footer__info">
+          <div class="footer__brand">
+            <img
+              class="footer__icon"
+              src="/icons/app-icon.svg"
+              alt="Riquisimo POS"
+              width="56"
+              height="56"
+            >
+            <div>
+              <p class="footer__name">Riquisimo POS</p>
+              <p class="footer__tag">El punto de venta para tu negocio.</p>
+            </div>
+          </div>
+
+          <div class="footer__contact">
+            <a class="footer__row" href="tel:+593987065426">
+              <span class="footer__ico" aria-hidden="true">📞</span>
+              +593 98 706 5426
+            </a>
+            <p class="footer__row">
+              <span class="footer__ico" aria-hidden="true">📍</span>
+              República del Salvador y Portugal, edificio Athos
+            </p>
+          </div>
+        </div>
+
         <p class="footer__legal">
-          © {{ new Date().getFullYear() }} Riquisimo POS
+          © {{ new Date().getFullYear() }} Riquisimo POS · Hecho en Ecuador 🇪🇨
         </p>
       </div>
     </footer>
@@ -142,13 +176,25 @@ useStackedCards(stackRoot)
   align-items: center;
 }
 
-.hero__eyebrow {
-  text-transform: uppercase;
-  letter-spacing: 0.24em;
-  font-weight: 700;
-  color: var(--brand);
-  font-size: var(--fs-eyebrow);
-  margin-bottom: var(--space-3);
+.hero__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: var(--space-4);
+}
+
+.hero__icon {
+  width: clamp(56px, 8vw, 76px);
+  height: clamp(56px, 8vw, 76px);
+  border-radius: 20px;
+  box-shadow: 0 10px 30px color-mix(in srgb, var(--brand) 35%, transparent);
+}
+
+.hero__brandname {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  letter-spacing: 0.02em;
+  color: #fff;
 }
 
 .hero__title {
@@ -255,10 +301,82 @@ useStackedCards(stackRoot)
   box-shadow: 0 16px 34px rgba(0, 0, 0, 0.32);
 }
 
+/* -------- Footer info (icono + contacto) -------- */
+.footer__info {
+  margin-top: var(--space-8);
+  padding-top: var(--space-6);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.footer__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.footer__icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  flex: none;
+}
+
+.footer__name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: #fff;
+  letter-spacing: 0.02em;
+}
+
+.footer__tag {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-on-dark-muted);
+}
+
+.footer__contact {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.footer__row {
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.98rem;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a.footer__row:hover {
+  color: var(--brand);
+}
+
+.footer__ico {
+  font-size: 1.05rem;
+}
+
 .footer__legal {
   margin-top: var(--space-6);
   text-align: center;
   font-size: 0.9rem;
+}
+
+@media (max-width: 640px) {
+  .footer__info {
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+  }
 }
 
 @media (max-width: 780px) {
